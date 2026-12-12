@@ -1,0 +1,21 @@
+NILGIRI FRESH MART & GOODS
+412 Indiranagar 100ft Rd, Bengaluru 560038
+GSTIN: 29AAACN4120F1Z5
+----------------------------------------
+Receipt #: POS-88412-B
+Date: 14/11/2026  02:18 PM
+Cashier: M. Nair
+
+QTY  ITEM                     PRICE     AMT
+2    Filter Coffee Roast 250g 145.00   290.00
+1    Cold-Pressed Sesame Oil  210.00   210.00
+3    Sparkling Lime Soda       60.00   180.00
+1    Organic Gir Cow Ghee     320.00   320.00
+----------------------------------------
+SUBTOTAL                             ₹1,000.00
+CGST (2.5%)                            ₹25.00
+SGST (2.5%)                            ₹25.00
+TOTAL                                ₹1,050.00
+
+UPI REF 631920448120 APPROVED
+Thank you for shopping at Nilgiri Fresh Mart!

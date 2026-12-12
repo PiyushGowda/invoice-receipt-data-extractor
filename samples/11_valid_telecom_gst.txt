@@ -1,0 +1,14 @@
+APEX BUSINESS FIBER & MOBILITY
+DLF Cyber City, Phase III, Gurugram 122002
+Bill Number: ABF-202611-883
+Bill Date: November 15, 2026
+
+MONTHLY RECURRING CHARGES
+1  10Gbps Dedicated Business Fiber Line     ₹4,999.00   ₹4,999.00
+8  Unlimited 5G Corporate Mobile Lines        ₹499.00   ₹3,992.00
+1  Static IPv4 /29 Subnet Block               ₹999.00     ₹999.00
+
+Subtotal:                                               ₹9,990.00
+CGST (9%):                                                ₹899.10
+SGST (9%):                                                ₹899.10
+Total Current Charges:                                 ₹11,788.20

@@ -98,10 +98,10 @@ Every document is structured into the following schema:
 
 ## Sample Dataset & Accuracy Benchmark Metrics
 
-The built-in **Load Sample Invoices (15 Presets)** suite covers 13 realistic document layouts formatted in Indian Rupees (`₹` / `Rs.`) with GST breakdowns, plus 3 deliberate validation defect cases:
+The built-in **Load Sample Invoices (15 Presets)** suite covers 13 realistic document layouts formatted in Indian Rupees (`₹` / `Rs.`) with GST breakdowns, plus 3 deliberate validation defect cases. All 15 sample documents are also exported as standalone `.txt` files under [`samples/`](./samples) (`01_valid_gst.txt` through `15_edge_case.txt`) for direct browsing or file upload testing:
 
-- **12 Clean Documents**: Retail receipt, SaaS subscription (IGST 18%), B2B consulting retainer (CGST + SGST), restaurant check, municipal utility bill, intermodal freight invoice, medical supply procurement, coffee wholesale order, freelance studio invoice, hotel folio, enterprise telecom statement, and hardware counter ticket.
-- **3 Defect Test Cases**:
+- **12 Clean Documents** (`01_valid_gst.txt` – `12_valid_hardware_omitted_symbol.txt`): Retail receipt, SaaS subscription (IGST 18%), B2B consulting retainer (CGST + SGST), restaurant check, municipal utility bill, intermodal freight invoice, medical supply procurement, coffee wholesale order, freelance studio invoice, hotel folio, enterprise telecom statement, and hardware counter ticket.
+- **3 Defect Test Cases** (`13_defect_catering_sum_mismatch.txt` – `15_edge_case.txt`):
   1. *Saffron & Sage Catering*: Printed total (`₹26,400.00`) disagrees with items + GST (`₹25,200.00`).
   2. *Harborline Auto & Tyre Service*: Printed total (`₹2,950.00`) disagrees with items + GST (`₹2,832.00`).
   3. *RapidDrop Local Courier*: Unassigned invoice number and pending/missing calendar date.

@@ -1,0 +1,17 @@
+THE HALCYON COURTYARD BENGALURU
+110 Race Course Road, Bengaluru 560001
+Guest Folio #: FOL-609184
+Check-Out Date: 10/11/2026
+
+Room: 1408 (Deluxe King)
+Date        Description                      Qty     Rate      Amount
+---------------------------------------------------------------------
+08/11/2026  Room Charge - Deluxe King          1   7,500.00  7,500.00
+09/11/2026  Room Charge - Deluxe King          1   7,500.00  7,500.00
+09/11/2026  Airport Transfer & Valet           2     650.00  1,300.00
+10/11/2026  In-Room Breakfast & Coffee         1     850.00    850.00
+---------------------------------------------------------------------
+Folio Subtotal:                                             17,150.00
+CGST (6%):                                                   1,029.00
+SGST (6%):                                                   1,029.00
+Total Settled (UPI / RuPay):                               ₹19,208.00

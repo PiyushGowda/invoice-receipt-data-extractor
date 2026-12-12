@@ -1,0 +1,11 @@
+RAPIDDROP LOCAL COURIER
+Downtown Dispatch Slip
+Invoice No: [UNASSIGNED]
+Date: Pending Billing Cycle
+
+1  Same-Day Intra-City Document Rush     350.00     350.00
+1  After-Hours Waiting Time (15 min)     150.00     150.00
+
+Subtotal:                                          500.00
+GST (18%):                                          90.00
+Total:                                            ₹590.00

@@ -1,0 +1,17 @@
+SAFFRON & SAGE CATERING
+615 Banjara Hills, Hyderabad 500034
+Invoice #: SSC-2026-882
+Event Date: 2026-11-12
+
+Client: Deccan Robotics Summit
+
+QTY   ITEM                                 UNIT       TOTAL
+-----------------------------------------------------------
+40    Executive Millet Lunch Box          450.00   18,000.00
+3     Cold-Pressed Juice Dispenser (5L) 1,200.00    3,600.00
+1     On-Site Chafing & Setup Service   2,400.00    2,400.00
+-----------------------------------------------------------
+Subtotal:                                         24,000.00
+CGST (2.5%):                                         600.00
+SGST (2.5%):                                         600.00
+TOTAL DUE:                                       ₹26,400.00

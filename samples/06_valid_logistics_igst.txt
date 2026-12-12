@@ -1,0 +1,18 @@
+ATLAS CARGO & LOGISTICS PVT. LTD.
+GSTIN: 27AABCA8839K1Z4
+JNPT Logistics Park, Navi Mumbai 400707
+
+FREIGHT INVOICE # AIF-90218
+Date Issued: 18-Nov-2026
+Origin: Mumbai -> Destination: Pune
+
+Line   Service Description                     Qty    Rate        Extended
+--------------------------------------------------------------------------
+01     FTL Palletized Linehaul (Pallets)         6   3,500.00    21,000.00
+02     Diesel Fuel Surcharge (Flat Fee)          1   2,400.00     2,400.00
+03     Hydraulic Unloading Accessorial           1   1,200.00     1,200.00
+04     Transit Cargo Insurance                   1     650.00       650.00
+--------------------------------------------------------------------------
+Subtotal: ₹25,250.00
+IGST (12%): ₹3,030.00
+Invoice Total: ₹28,280.00

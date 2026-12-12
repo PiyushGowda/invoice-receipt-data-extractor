@@ -1,0 +1,16 @@
+MEDCORE DIAGNOSTICS & SUPPLY CO.
+740 Genome Valley, Hyderabad 500078
+Order Ref: PO-44102 | Invoice #: BMCS-55821
+Invoice Date: 2026-09-28
+
+SKU        Item Description                      Qty     Unit      Total
+-------------------------------------------------------------------------
+GLV-N100   Nitrile Exam Gloves (Case of 1000)      4   850.00    3,400.00
+SYR-3ML    Sterile 3mL Syringes (Box of 100)      10   240.00    2,400.00
+MSK-KN95   Surgical Respirator Masks (Box/50)      6   420.00    2,520.00
+ALC-SWB    70% Isopropyl Prep Pads (Case/2000)     2   540.00    1,080.00
+-------------------------------------------------------------------------
+Taxable Value (Subtotal):                                        9,400.00
+CGST (6%):                                                         564.00
+SGST (6%):                                                         564.00
+Total Payable:                                                 ₹10,528.00

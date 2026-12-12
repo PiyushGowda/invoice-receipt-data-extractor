@@ -1,0 +1,19 @@
+CLOUDSCALE INDIA PVT. LTD.
+Level 9, Prestige Meridian, M.G. Road, Bengaluru 560001
+GSTIN: 29AABCC9012D1Z2 | billing@cloudscale.in
+
+TAX INVOICE
+Invoice Number: CS-2026-09418
+Issue Date: December 1, 2026
+Billing Period: Dec 1, 2026 - Dec 31, 2026
+
+Description                                  Qty    Unit Price       Amount
+----------------------------------------------------------------------------
+Pro Workspace Seats (Monthly)                 12     ₹1,500.00    ₹18,000.00
+Managed Postgres Cluster (db.m6.large)         1     ₹9,500.00     ₹9,500.00
+Outbound Data Transfer (per 100GB block)       4       ₹750.00     ₹3,000.00
+Dedicated VPC Peering                          1     ₹2,500.00     ₹2,500.00
+----------------------------------------------------------------------------
+Subtotal:                                                         ₹33,000.00
+IGST (18.00%):                                                     ₹5,940.00
+Total Payable (INR):                                              ₹38,940.00
