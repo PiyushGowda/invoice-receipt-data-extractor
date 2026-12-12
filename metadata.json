@@ -1,0 +1,6 @@
+{
+  "name": "LedgerLens — Invoice & Receipt Extraction",
+  "description": "Structured invoice and receipt data extraction powered by Gemini 3.5 Flash Lite with deterministic accounting validation, inline review, CSV export, and field-level accuracy benchmarking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
