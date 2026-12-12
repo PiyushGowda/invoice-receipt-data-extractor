@@ -25,7 +25,7 @@ import { ExtractedFieldsPane } from './components/ExtractedFieldsPane.tsx';
 import { SampleDrawer } from './components/SampleDrawer.tsx';
 import { AccuracyBenchmarkTab } from './components/AccuracyBenchmarkTab.tsx';
 
-type ActiveTab = 'overview' | 'audit' | 'receipt';
+type ActiveTab = 'dashboard' | 'benchmark';
 
 const INITIAL_DOC_STATE: DocumentPreviewState = {
   sourceType: 'text',
@@ -50,16 +50,12 @@ function readFileAsBase64(file: File): Promise<{
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [activeSampleId, setActiveSampleId] = useState<string | null>(null);
 
   const [documentState, setDocumentState] =
     useState<DocumentPreviewState>(INITIAL_DOC_STATE);
-  const [imagePayload, setImagePayload] = useState<{
-    base64: string;
-    mimeType: string;
-  } | null>(null);
 
   const [extracted, setExtracted] = useState<ExtractedInvoice | null>(null);
   const [validation, setValidation] = useState<ValidationResult | null>(null);
@@ -79,7 +75,7 @@ export default function App() {
     mimeType?: string;
     localParseNote?: string;
   }) => {
-    setActiveTab('overview');
+    setActiveTab('dashboard');
     setIsExtracting(true);
     setErrorMessage(null);
 
@@ -138,7 +134,7 @@ export default function App() {
       setErrorMessage(
         'Unsupported file format. Upload a PDF, PNG, or JPG invoice.'
       );
-      setActiveTab('overview');
+      setActiveTab('dashboard');
       return;
     }
 
@@ -153,7 +149,6 @@ export default function App() {
           const firstPageUrl = parsed.previewDataUrls[0];
           const base64 = firstPageUrl.slice(firstPageUrl.indexOf(',') + 1);
           const note = `Parsed ${parsed.pageCount} page(s) locally — scanned PDF detected, prepared page raster for Gemini multimodal extraction.`;
-          setImagePayload({ base64, mimeType: 'image/png' });
           setDocumentState({
             sourceType: 'pdf',
             fileName: file.name,
@@ -172,7 +167,6 @@ export default function App() {
           return;
         } else {
           const note = `Parsed ${parsed.pageCount} page(s) locally via pdfjs-dist (${charCount.toLocaleString()} characters extracted).`;
-          setImagePayload(null);
           setDocumentState({
             sourceType: 'pdf',
             fileName: file.name,
@@ -194,7 +188,6 @@ export default function App() {
         const mimeType =
           file.type || (lowerName.endsWith('.png') ? 'image/png' : 'image/jpeg');
         const note = `Image loaded locally (${Math.round(file.size / 1024)} KB) — sent to Gemini inline multimodal extraction.`;
-        setImagePayload({ base64, mimeType });
         setDocumentState({
           sourceType: 'image',
           fileName: file.name,
@@ -215,7 +208,7 @@ export default function App() {
       setErrorMessage(
         err instanceof Error ? err.message : 'Failed to parse document locally.'
       );
-      setActiveTab('overview');
+      setActiveTab('dashboard');
     } finally {
       setIsParsingFile(false);
     }
@@ -226,7 +219,6 @@ export default function App() {
     autoExtract: boolean
   ) => {
     setActiveSampleId(sample.id);
-    setImagePayload(null);
     setErrorMessage(null);
     setExtracted(null);
     setValidation(null);
@@ -248,7 +240,7 @@ export default function App() {
         localParseNote: nextDoc.localParseNote,
       });
     } else {
-      setActiveTab('overview');
+      setActiveTab('dashboard');
     }
   };
 
@@ -259,12 +251,11 @@ export default function App() {
 
   const handleResetUpload = () => {
     setDocumentState(INITIAL_DOC_STATE);
-    setImagePayload(null);
     setActiveSampleId(null);
     setExtracted(null);
     setValidation(null);
     setErrorMessage(null);
-    setActiveTab('overview');
+    setActiveTab('dashboard');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -279,8 +270,12 @@ export default function App() {
     downloadInvoiceCsv(extracted, validation);
   };
 
-  const showExtractionOverview = Boolean(
-    extracted || isExtracting || errorMessage
+  const showSideBySide = Boolean(
+    extracted ||
+      isExtracting ||
+      errorMessage ||
+      documentState.imageDataUrl ||
+      (documentState.pdfPageDataUrls?.length ?? 0) > 0
   );
 
   return (
@@ -297,59 +292,48 @@ export default function App() {
         }}
       />
 
-      {/* Top Sticky Navigation Bar (height: 56px, #090909, 1px #1a1a1a bottom border) */}
+      {/* Top Sticky Navigation Bar */}
       <header className="sticky top-0 z-30 h-14 border-b border-[#1a1a1a] bg-[#090909]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-6">
-          {/* Left: Minimalist White App Title */}
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-6 px-6">
+          {/* Left: Brand Wordmark */}
           <button
             type="button"
-            onClick={() => setActiveTab('overview')}
+            onClick={() => setActiveTab('dashboard')}
             className="text-base font-semibold tracking-[-0.6px] whitespace-nowrap text-[#ffffff] transition-opacity hover:opacity-85 shrink-0"
           >
             LedgerLens
           </button>
 
-          {/* Center: Pill-Shaped 3-Tab View Switcher */}
+          {/* Center: Two-Tab View Switcher */}
           <nav
             className="flex items-center gap-1 rounded-full p-1"
             aria-label="Dashboard views"
           >
             <button
               type="button"
-              onClick={() => setActiveTab('overview')}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                activeTab === 'overview'
+              onClick={() => setActiveTab('dashboard')}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                activeTab === 'dashboard'
                   ? 'bg-[#1c1c1c] text-[#ffffff]'
                   : 'bg-transparent text-[#999999] hover:text-[#ffffff]'
               }`}
             >
-              Overview &amp; Extraction
+              Side-by-Side Dashboard
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('audit')}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                activeTab === 'audit'
+              onClick={() => setActiveTab('benchmark')}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                activeTab === 'benchmark'
                   ? 'bg-[#1c1c1c] text-[#ffffff]'
                   : 'bg-transparent text-[#999999] hover:text-[#ffffff]'
               }`}
             >
-              Validation &amp; Audit
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('receipt')}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                activeTab === 'receipt'
-                  ? 'bg-[#1c1c1c] text-[#ffffff]'
-                  : 'bg-transparent text-[#999999] hover:text-[#ffffff]'
-              }`}
-            >
-              Original Receipt
+              Run 15 Samples Benchmark
             </button>
           </nav>
 
-          {/* Right: Secondary #141414 Pill (Upload New) + Primary #ffffff Pill (Export CSV) */}
+          {/* Right: Upload New + Export CSV */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
@@ -363,7 +347,7 @@ export default function App() {
               type="button"
               disabled={!extracted || !validation}
               onClick={handleHeaderExport}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#ffffff] px-[18px] py-[8px] text-xs font-medium whitespace-nowrap text-[#000000] transition-all duration-150 hover:opacity-90 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#141414] disabled:text-[#999999]/40 disabled:border disabled:border-[#262626]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#ffffff] px-[18px] py-[8px] text-xs font-medium whitespace-nowrap text-[#000000] transition-all duration-150 hover:opacity-90 active:scale-[0.97] disabled:cursor-not-allowed disabled:border disabled:border-[#262626] disabled:bg-[#141414] disabled:text-[#999999]/40"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -372,10 +356,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Full-Width Multi-Tab Content */}
-      <main className="mx-auto max-w-[1280px] px-6 py-10">
-        {activeTab === 'overview' &&
-          (!showExtractionOverview ? (
+      {/* Main Content */}
+      <main className="mx-auto max-w-[1400px] px-6 py-10">
+        {activeTab === 'dashboard' &&
+          (!showSideBySide ? (
             <div className="space-y-8">
               {/* Poster-like Hero Header */}
               <div className="flex flex-wrap items-end justify-between gap-4">
@@ -385,7 +369,7 @@ export default function App() {
                   </h1>
                   <p className="mt-2.5 text-sm text-[#999999]">
                     Upload a receipt or tax invoice in PDF, PNG, or JPG format
-                    for structured INR &amp; GST extraction.
+                    for side-by-side INR &amp; GST extraction.
                   </p>
                 </div>
 
@@ -399,7 +383,7 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Full-Width Drag-and-Drop Upload Card (#141414, rounded-[20px]) */}
+              {/* Full-Width Drag-and-Drop Upload Card */}
               <section className="rounded-[20px] border border-[#262626] bg-[#141414] p-7">
                 <div
                   role="button"
@@ -460,7 +444,6 @@ export default function App() {
                     value={documentState.rawText}
                     onChange={(e) => {
                       setActiveSampleId(null);
-                      setImagePayload(null);
                       setDocumentState({
                         sourceType: 'text',
                         rawText: e.target.value,
@@ -502,28 +485,21 @@ export default function App() {
               errorMessage={errorMessage}
               modelName={modelName}
               fileName={documentState.fileName}
+              documentViewer={
+                <OriginalPreviewPane
+                  documentState={documentState}
+                  onTriggerUpload={() => fileInputRef.current?.click()}
+                  onOpenSamples={() => setIsDrawerOpen(true)}
+                />
+              }
               onUpdateInvoice={handleInlineUpdate}
-              onViewReceipt={() => setActiveTab('receipt')}
-              onViewAudit={() => setActiveTab('audit')}
+              onOpenSamples={() => setIsDrawerOpen(true)}
               onResetUpload={handleResetUpload}
             />
           ))}
 
-        {activeTab === 'audit' && (
-          <AccuracyBenchmarkTab
-            samples={SAMPLE_INVOICES}
-            currentInvoice={extracted}
-            currentValidation={validation}
-            onGoToOverview={() => setActiveTab('overview')}
-          />
-        )}
-
-        {activeTab === 'receipt' && (
-          <OriginalPreviewPane
-            documentState={documentState}
-            onTriggerUpload={() => fileInputRef.current?.click()}
-            onOpenSamples={() => setIsDrawerOpen(true)}
-          />
+        {activeTab === 'benchmark' && (
+          <AccuracyBenchmarkTab samples={SAMPLE_INVOICES} />
         )}
       </main>
 
@@ -569,7 +545,7 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setShowHeaderExportWarning(false);
-                  setActiveTab('overview');
+                  setActiveTab('dashboard');
                 }}
                 className="rounded-full border border-[#262626] bg-[#141414] px-[18px] py-[10px] text-xs font-medium text-[#ffffff] transition-all duration-150 hover:bg-[#1c1c1c] active:scale-[0.97]"
               >
